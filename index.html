@@ -10,6 +10,63 @@
 </head>
 <body>
 
+  <!-- PARTNER FORM MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
+<div class="modal" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+  <div class="modal-header">
+    <div class="modal-eyebrow">Formal Enquiry</div>
+    <h3 class="modal-title" id="modalTitle">Tell us about you and your business.</h3>
+    <p class="modal-sub">We review every submission and respond within 48 hours.</p>
+  </div>
+  <form class="partner-form" id="partnerForm" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="company">Company / Organisation *</label>
+        <input type="text" id="company" name="company" placeholder="Company name" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="partnerType">Partner Type *</label>
+      <select id="partnerType" name="partnerType" required>
+        <option value="" disabled selected>What best describes you?</option>
+        <option value="Farm / Cooperative">Farm / Cooperative</option>
+        <option value="Logistics / Supply Chain">Logistics / Supply Chain</option>
+        <option value="Finance / Investment">Finance / Investment</option>
+        <option value="Pharmaceutical / Healthcare">Pharmaceutical / Healthcare</option>
+        <option value="Processing / Manufacturing">Processing / Manufacturing</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="message">What do you look to partner on? *</label>
+      <textarea id="message" name="message" rows="4" placeholder="Briefly describe what you offer and what you're looking for in this partnership..." required></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000">
+      </div>
+    </div>
+    <button type="submit" class="btn-gold form-submit">Send Enquiry</button>
+    <p class="form-note">Or chat directly on WhatsApp: <a href="https://wa.me/2347042146274" target="_blank" rel="noopener">+234 704 214 6274</a></p>
+  </form>
+  <div class="form-success" id="formSuccess">
+    <div class="success-icon">&#10003;</div>
+    <h3>Enquiry received.</h3>
+    <p>We'll review your submission and be in touch within 48 hours.</p>
+    <button class="btn-outline" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <a href="#pillars" onclick="closeMenu()">What We Do</a>
@@ -52,7 +109,7 @@
        A Nigerian integrated agricultural backbone — connecting partner farms, processing facilities, and supply chains into one ecosystem that feeds the nation.
     </p>
     <div class="hero-buttons">
-      <a href="#contact" class="btn-gold">Partner With Us</a>
+      <button onclick="openModal()" class="btn-gold">Partner With Us</button>
       <a href="#pillars" class="btn-outline">Explore the Ecosystem</a>
     </div>
   </div>
@@ -86,7 +143,6 @@
         <p class="pillar-desc">Raw farm produce — grains, proteins, oils, legumes — 
           is transformed into market-ready goods through our in-house processing lines.
            Quality controlled, traceable and reliable.</p>
-        <span class="pillar-tag">Farm to Facility</span>
       </div>
     </div>
 
@@ -96,7 +152,6 @@
         <div class="pillar-sweep"></div>
         <div class="pillar-name">Manufacturing</div>
         <p class="pillar-desc">In-house production of processed food products, livestock feeds, and specialty goods. Our flagship 166,000-tonne rice mill represents the scale of what we are building.</p>
-        <span class="pillar-tag">Industrial Scale</span>
       </div>
     </div>
 
@@ -106,7 +161,6 @@
         <div class="pillar-sweep"></div>
         <div class="pillar-name">Packaging</div>
         <p class="pillar-desc">End-to-end packaging infrastructure — protecting product integrity, ensuring traceability, and delivering shelf-ready goods that meet the standards of modern Nigerian retail.</p>
-        <span class="pillar-tag">Shelf Ready</span>
       </div>
     </div>
 
@@ -114,9 +168,8 @@
       <img class="pillar-image" src="images/tractor.jpeg" alt="Agro Engineering" loading="lazy">
       <div class="pillar-body">
         <div class="pillar-sweep"></div>
-        <div class="pillar-name">Agro Construction<br>&amp; Engineering</div>
+        <div class="pillar-name">Agro Construction<br>& Engineering</div>
         <p class="pillar-desc">We build and maintain the physical infrastructure that makes everything else possible — grain silos, processing mills, cold chain facilities, and agricultural construction across Nigeria.</p>
-        <span class="pillar-tag">Built to Last</span>
       </div>
     </div>
 
@@ -156,8 +209,14 @@
       Whether you are a farm, a pharmaceutical brand, a logistics company, or an investor — we are actively building partnerships that last. Let us talk.
     </p>
     <div class="cta-buttons reveal d2">
-      <a href="mailto:partnerships@rahagroup.com" class="btn-gold">Partner With Us</a>
-      <a href="tel:+2348000000000" class="btn-outline">Call Us Directly</a>
+      <a href="https://wa.me/2347042146274?text=Hello%2C%20I%27m%20interested%20in%20partnering%20with%20Raha%20Agri."
+         target="_blank" rel="noopener" class="btn-gold">
+        Chat on WhatsApp
+      </a>
+      <button onclick="openModal()" class="btn-outline">Send a Formal Enquiry</button>
+    </div>
+    <div class="cta-divider reveal d2">
+      <span>or reach us directly</span>
     </div>
     <div class="contact-grid reveal d3">
       <div class="contact-item">
@@ -165,8 +224,10 @@
         <div class="contact-value">partnerships@rahagroup.com</div>
       </div>
       <div class="contact-item">
-        <div class="contact-label">Phone</div>
-        <div class="contact-value">+234 704 214 6274</div>
+        <div class="contact-label">Phone / WhatsApp</div>
+        <div class="contact-value">
+          <a href="tel:+2347042146274" class="contact-link">+234 704 214 6274</a>
+        </div>
       </div>
       <div class="contact-item">
         <div class="contact-label">Location</div>
@@ -229,6 +290,59 @@
     });
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
+
+  // ── Modal
+  const modal    = document.getElementById('partnerModal');
+  const backdrop = document.getElementById('modalBackdrop');
+
+  function openModal() {
+    modal.classList.add('open');
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('partnerForm').style.display = '';
+    document.getElementById('formSuccess').style.display = 'none';
+    document.getElementById('partnerForm').reset();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // ── Form submit
+  // ── Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name    = document.getElementById('fullName').value;
+    const company = document.getElementById('company').value;
+    const type    = document.getElementById('partnerType').value;
+    const msg     = document.getElementById('message').value;
+    const email   = document.getElementById('email').value;
+    const phone   = document.getElementById('phone').value || 'Not provided';
+
+    // Build WhatsApp message with their details
+    const waMessage = encodeURIComponent(
+      `Hello, I just filled a partnership enquiry on your website.\n\n` +
+      `Name: ${name}\n` +
+      `Company: ${company}\n` +
+      `Partner Type: ${type}\n` +
+      `Email: ${email}\n` +
+      `Phone: ${phone}\n\n` +
+      `Message: ${msg}`
+    );
+
+    // Show success state first, then open WhatsApp
+    document.getElementById('partnerForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'flex';
+
+    // Small delay so they see the success screen before WhatsApp opens
+    setTimeout(() => {
+      window.open(`https://wa.me/2347042146274?text=${waMessage}`, '_blank');
+    }, 1200);
+  }
 </script>
 
 </body>
